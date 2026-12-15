@@ -575,7 +575,8 @@ public class PolarResponseViewer extends XStage {
             _polarResponsePreviewPanel.setRenderingHints( renderingHints );
 
             // Set the background to white, as EPS is paper-oriented.
-            _polarResponsePreviewPanel.setForegroundFromBackground( java.awt.Color.WHITE );
+            _polarResponsePreviewPanel.setForegroundFromBackground(
+                    java.awt.Color.WHITE );
 
             // Set the Graphics Export Source in the Graphics Export Preview
             // window, as it is made once and only needs to update its display.
