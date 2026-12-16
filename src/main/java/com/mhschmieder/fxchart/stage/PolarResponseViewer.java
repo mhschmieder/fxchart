@@ -111,7 +111,7 @@ public class PolarResponseViewer extends XStage {
     protected final TextSelector acousticSourceModelSelector;
 
     // Cache a global reference to the most recent Login Credentials.
-    private final ServerLoginCredentials _loginCredentials;
+    private final ServerLoginCredentials loginCredentials;
 
     // Cache a flag for whether we use extended range or not.
     private final boolean useExtendedRange;
@@ -159,7 +159,8 @@ public class PolarResponseViewer extends XStage {
                                 final boolean pUseExtendedRange,
                                 final HttpServletRequestProperties pServerRequestProperties ) {
         // Always call the superclass constructor first!
-        super( POLAR_RESPONSE_FRAME_TITLE_DEFAULT,
+        super( Modality.NONE,
+               POLAR_RESPONSE_FRAME_TITLE_DEFAULT,
                "polarResponse",
                false,
                false,
@@ -169,12 +170,12 @@ public class PolarResponseViewer extends XStage {
 
         acousticSourceModelSelector = pAcousticSourceModelSelector;
 
-        _loginCredentials = loginCredentials;
+        this.loginCredentials = loginCredentials;
         httpServletRequestProperties = pServerRequestProperties;
 
         useExtendedRange = pUseExtendedRange;
 
-        _defaultTitle = new StringBuilder( POLAR_RESPONSE_FRAME_TITLE_DEFAULT );
+        defaultTitle = new StringBuilder( POLAR_RESPONSE_FRAME_TITLE_DEFAULT );
 
         acousticSourceModel = pAcousticSourceModelDefault;
         _frequencyRange = new FrequencyRange();
@@ -285,8 +286,7 @@ public class PolarResponseViewer extends XStage {
                               new ZipOutputStream(
                               bufferedOutputStream ) ) {
                     fileStatus = ZipUtilities.saveByteArrayToZip(
-                            _serverResponseData,
-                            _productBranding,
+                            _serverResponseData, productBranding,
                             clientProperties.locale,
                             zipOutputStream );
                 }
@@ -462,8 +462,7 @@ public class PolarResponseViewer extends XStage {
                         final double centerFrequency
                                 =
                                 FrequencySignalUtilities.expandMetricAbbreviatedFrequency(
-                                sCenterFrequency,
-                                _numberParse );
+                                sCenterFrequency, numberParse );
                         setCenterFrequency( centerFrequency );
                     }
                 } );
@@ -486,7 +485,7 @@ public class PolarResponseViewer extends XStage {
     @Override
     public final ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
-        _toolBar = new PolarResponseToolBar( _numberFormat,
+        _toolBar = new PolarResponseToolBar( numberFormat,
                                              clientProperties,
                                              acousticSourceModelSelector,
                                              useExtendedRange );
@@ -516,24 +515,23 @@ public class PolarResponseViewer extends XStage {
         //  Sound Field self-dispose when in Full Screen Mode.
         _dataRequestStatusViewer
                 = new DataRequestStatusViewer( Modality.WINDOW_MODAL,
-                                               _productBranding,
+                                               productBranding,
                                                clientProperties,
                                                "Server Connection Issues",
                                                "/icons/mhschmieder"
                                                + "/PolarCrosshairs16.png",
                                                "/icons/mhschmieder"
                                                + "/PolarCrosshairs16.png" );
-        _windowManager.addStage( _dataRequestStatusViewer );
+        windowManager.addStage( _dataRequestStatusViewer );
 
         // Instantiate the modal Rendered Graphics Export Preview.
         _renderedGraphicsExportPreview = new RenderedGraphicsExportPreview(
                 getRenderedGraphicsExportAuxiliaryLabel(),
                 getRenderedGraphicsExportInformationTablesLabel(),
-                getRenderedGraphicsExportOptionalItemLabel(),
-                _productBranding,
+                getRenderedGraphicsExportOptionalItemLabel(), productBranding,
                 clientProperties );
         _renderedGraphicsExportPreview.initOwner( this );
-        _windowManager.addStage( _renderedGraphicsExportPreview );
+        windowManager.addStage( _renderedGraphicsExportPreview );
     }
 
     @Override
@@ -919,7 +917,7 @@ public class PolarResponseViewer extends XStage {
         final String acousticSourceModelForDataRequest
                 = getAcousticSourceModelForDataRequest();
         final PolarDataRequestParameters polarDataRequestParameters
-                = new PolarDataRequestParameters( _loginCredentials,
+                = new PolarDataRequestParameters( loginCredentials,
                                                   acousticSourceModelForDataRequest,
                                                   _frequencyRange );
         _polarDataRequestService.setDataRequestParameters(
@@ -961,8 +959,7 @@ public class PolarResponseViewer extends XStage {
         fileSaveAs( this,
                     FileMode.SAVE_SERVER_RESPONSE,
                     clientProperties,
-                    title,
-                    _defaultDirectory,
+                    title, defaultDirectory,
                     extensionFilterAdditions,
                     ExtensionFilters.ZIP_EXTENSION_FILTER,
                     null );
